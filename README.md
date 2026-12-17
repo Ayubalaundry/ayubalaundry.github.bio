@@ -1,1 +1,7 @@
-# ayubalaundry.github.bio
+# Ayuba Laundry Services
+
+Booking website for Ayuba Laundry Services, Kaduna.
+
+- Customer site: index.html
+- Owner page: owner.html (email + password login)
+- Data: Firebase (Firestore + Authentication)
