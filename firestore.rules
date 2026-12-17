@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null && request.auth.token.email == 'ayubakefas7@gmail.com';
+    }
+    match /items/{id} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+    match /orders/{id} {
+      allow get: if true;
+      allow list: if isOwner() || (request.auth != null && resource.data.acct == request.auth.uid);
+      allow create: if request.resource.data.id == id
+        && request.resource.data.status == 'awaiting'
+        && (request.resource.data.acct == '' || (request.auth != null && request.resource.data.acct == request.auth.uid));
+      allow update, delete: if isOwner();
+    }
+    match /receipts/{id} {
+      allow create: if request.resource.data.img is string && request.resource.data.img.size() < 900000;
+      allow read, update, delete: if isOwner();
+    }
+    match /profiles/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read: if isOwner();
+    }
+  }
+}
