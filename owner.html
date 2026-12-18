@@ -427,14 +427,14 @@ function setArea(v){if(v==='__out'){form.area='__out';form.km=999}else if(v==='_
 function readForm(){const g=id=>{const e=$('#'+id);return e?e.value.trim():null};const v={day:g('fd'),slot:g('fs'),note:g('fo')};for(const[k,id]of[['name','fn'],['phone','fp'],['addr','fa'],['land','fl']]){const x=g(id);if(x!==null)v[k]=x}form={...form,...v};LS.set('al_form',form)}
 const cashOk=()=>SET.cash!==false;
 const pmLabel=k=>k==='in'?t(inMode==='pickup'?'pm_in_p':'pm_in_d'):k==='out'?t(outMode==='delivery'?'pm_out_d':'pm_out_c'):t('pm_now');
-function showPay(keep){view='pay';const c=calc();if(!keep)receipt='';if(!cashOk())pm='now';
+function showPay(keep){view='pay';const c=calc();if(!keep)receipt='';if(!cashOk()||(pm==='out'&&outMode!=='delivery'))pm='now';
+ const opts=['now','in',...(outMode==='delivery'?['out']:[])];
  const opt=(k,sub)=>`<button type="button" data-pm="${k}" class="${pm===k?'on':''}">${esc(pmLabel(k))}<small>${esc(sub)}</small></button>`;
- sheet(t('pay_how'),`<div class="qh" style="margin-top:0">${esc(t('laundry'))}</div><ul style="margin:0 0 10px;padding-left:18px">${c.lines.map(({it,q})=>`<li>${q} × ${esc(iname(it))} — ${N(it.price*q)}</li>`).join('')}</ul>${summary(c)}
- ${cashOk()?`<div class="qh">${esc(t('pay_line'))}</div><div class="seg three pms">${opt('now',t('pm_now_s'))}${opt('in',t('pm_in_s'))}${opt('out',t('pm_out_s'))}</div>`:''}
- ${pm==='now'?`<p style="margin:14px 0 0">${esc(t('transfer',{a:N(c.total)}))}</p>
- <div class="card acct" style="margin-top:12px"><div class="mute" style="font-size:13px">${esc(t('acct_no',{b:SET.bank}))}</div><div class="no">${esc(SET.acctNo)}</div>${SET.acctName?`<div style="font-weight:600">${esc(SET.acctName)}</div>`:''}<div style="margin-top:10px;display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap"><div><div class="mute" style="font-size:12px">${esc(t('amount'))}</div><div class="amt">${N(c.total)}</div></div><button class="btn" id="copyAc" type="button" style="min-height:42px;font-size:14px">${esc(t('copy'))}</button></div></div>
+ const subs={now:t('pm_now_s'),in:t('pm_in_s'),out:t('pm_out_s')};
+ const top=pm==='now'?`<div class="card acct" style="margin-top:0"><div class="mute" style="font-size:13px">${esc(t('acct_no',{b:SET.bank}))}</div><div class="no">${esc(SET.acctNo)}</div>${SET.acctName?`<div style="font-weight:600">${esc(SET.acctName)}</div>`:''}<div style="margin-top:10px;display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap"><div><div class="mute" style="font-size:12px">${esc(t('amount'))}</div><div class="amt">${N(c.total)}</div></div><button class="btn" id="copyAc" type="button" style="min-height:42px;font-size:14px">${esc(t('copy'))}</button></div></div>
  <label class="drop" for="rf"><b>${esc(t('upload'))}</b><br><span class="mute">${esc(t('upload_s'))}</span><img id="rPrev" class="${receipt?'':'hide'}" alt="" ${receipt?`src="${receipt}"`:''}></label><input id="rf" type="file" accept="image/*" class="hide">
- <div class="note">${esc(t('patience'))}</div>`:`<div class="note" style="margin-top:14px">💵 ${esc(t('cash_note',{a:N(c.total),w:pmLabel(pm)}))}</div>`}`,
+ <div class="note">${esc(t('patience'))}</div>`:`<div class="card acct" style="margin-top:0"><div class="mute" style="font-size:13px">${esc(pmLabel(pm))}</div><div class="amt" style="margin-top:4px">${N(c.total)}</div></div><div class="note">💵 ${esc(t('cash_note',{a:N(c.total),w:pmLabel(pm)}))}</div>`;
+ sheet(t('pay_how'),top+(cashOk()?`<div class="qh">${esc(t('pay_line'))}</div><div class="seg ${opts.length===3?'three':''} pms">${opts.map(k=>opt(k,subs[k])).join('')}</div>`:''),
  `<div class="err" id="pErr"></div><button class="btn" id="send" ${pm==='now'&&!receipt?'disabled':''}>${esc(t(pm==='now'?'send':'send_cash'))}</button><button class="btn ghost" id="back2">${esc(t('back'))}</button>`)}
 let unTrack=null,unMine=null;
 function showTrack(id){trackFrom=view;view='track';unTrack&&unTrack();sheet(t('status_t'),`<p class="mute">…</p>`,`<button class="btn ghost" data-close>${esc(t('back'))}</button>`);
@@ -470,7 +470,7 @@ function showMe(first){meFirst=!!first;view='me';const m=ME||{};
  `<button class="btn" id="saveMe">${esc(t('save'))}</button>${first?'':`<button class="btn ghost" id="toAcc">${esc(t('back'))}</button>`}`)}
 async function loadMe(){renderHello();return;const k=LS.get('al_user',null);if(!k){ME=null;renderHello();return}try{ME=await DB.getProfile(k)}catch{ME=null}if(!ME){LS.del('al_user')}renderHello()}
 
-async function send(){const c=calc(),err=$('#pErr');err.textContent='';if(c.bad.length)return err.textContent=t('remove_off');if(!cashOk())pm='now';if(pm==='now'&&!receipt)return err.textContent=t('err_receipt');
+async function send(){const c=calc(),err=$('#pErr');err.textContent='';if(c.bad.length)return err.textContent=t('remove_off');if(!cashOk()||(pm==='out'&&outMode!=='delivery'))pm='now';if(pm==='now'&&!receipt)return err.textContent=t('err_receipt');
  const b=$('#send');b.disabled=true;b.textContent=t('sending');
  const o={id:uid(),code:'AL-'+(1000+Math.floor(Math.random()*9000)),createdAt:Date.now(),status:'awaiting',seen:false,pm,cashIn:false,inMode,outMode,acct:ME?ME.key:'',name:form.name,phone:form.phone,addr:needAddr()?form.addr:'',land:needAddr()?(form.land||''):'',map:needAddr()?(form.map||''):'',day:form.day,slot:form.slot,note:form.note||'',lang,area:needAddr()?(form.area==='__gps'?'GPS location':form.area||''):'',km:needAddr()?form.km:null,
   items:c.lines.map(l=>({id:l.it.id,name:l.it.name,price:l.it.price,qty:l.q})),sub:c.sub,pf:c.pf,df:c.df,xf:c.xf||0,total:c.total};
