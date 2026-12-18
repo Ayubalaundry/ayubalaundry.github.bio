@@ -28,11 +28,11 @@ label.f{display:block;font-weight:600;font-size:14px;margin:14px 0 7px}.req{colo
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style id="tiltcss">
-.it,.ph,.how,.card.acct,.card.sum,#lbImg{--tk:1;transform:perspective(var(--tp,600px)) rotateX(calc(var(--rx,0) * var(--tk) * 1deg)) rotateY(calc(var(--ry,0) * var(--tk) * 1deg));transform-style:preserve-3d;will-change:transform}
-.ph{--tp:240px;--tk:1.2;position:relative;box-shadow:calc(var(--ry,0) * -.6px) calc(var(--rx,0) * .6px + 4px) 12px rgba(0,0,0,.22)}
-.it{--tk:.55;--tp:900px}.how{--tk:.75;--tp:1000px}.card.acct,.card.sum{--tk:.8;--tp:900px;position:relative;overflow:hidden}#lbImg{--tp:900px;--tk:1.1}
+.it,.how,.card.acct,.card.sum,#lbImg{--tk:1;transform:perspective(var(--tp,600px)) rotateX(calc(var(--rx,0) * var(--tk) * 1deg)) rotateY(calc(var(--ry,0) * var(--tk) * 1deg));transform-style:flat;will-change:transform;backface-visibility:hidden}.it>*{transform-style:flat}.ph img{transform:translate(calc(var(--ry,0) * .22px),calc(var(--rx,0) * -.22px)) scale(1.08);will-change:transform}
+.it{isolation:isolate}.ph{position:relative;transform:translateZ(0);box-shadow:calc(var(--ry,0) * -.6px) calc(var(--rx,0) * .6px + 4px) 12px rgba(0,0,0,.22)}
+.it{--tk:.7;--tp:800px}.how{--tk:.75;--tp:1000px}.card.acct,.card.sum{--tk:.8;--tp:900px;position:relative;overflow:hidden}#lbImg{--tp:900px;--tk:1.1}
 .ph::after,.card.acct::after,.card.sum::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(calc(115deg + var(--ry,0) * 4deg),transparent 30%,rgba(255,255,255,calc(.15 + var(--ga,0) * .45)) 50%,transparent 70%);background-size:240% 100%;background-position:calc(50% - var(--ry,0) * 4%) 0;mix-blend-mode:soft-light}
-@media (prefers-reduced-motion:reduce){.it,.ph,.how,.card.acct,.card.sum,#lbImg{transform:none!important}.ph::after,.card.acct::after,.card.sum::after{display:none}}
+@media (prefers-reduced-motion:reduce){.ph img,.it,.ph,.how,.card.acct,.card.sum,#lbImg{transform:none!important}.ph::after,.card.acct::after,.card.sum::after{display:none}}
 </style>
 </head>
 <body>
