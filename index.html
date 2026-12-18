@@ -68,7 +68,7 @@ footer.ft{background:var(--soft);color:var(--mute);border-top:1px solid var(--li
 .sth{font-size:18px;font-weight:800;margin:6px max(4vw,16px) 10px}@media(min-width:1180px){.sth{max-width:1100px;margin-inline:auto}}
 .intro{padding-bottom:12px}
 .how{position:relative;isolation:isolate;gap:0!important;background:var(--card)!important}
-.how::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(100deg,transparent 0%,#93c5fd 14%,#c4b5fd 28%,#f9a8d4 42%,#fcd34d 56%,#86efac 70%,#67e8f9 84%,transparent 100%);background-size:300% 100%;background-position:100% 0;opacity:0;animation:wave 3.2s ease-in-out .3s forwards}
+.how::before{display:none;content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(100deg,transparent 0%,#93c5fd 14%,#c4b5fd 28%,#f9a8d4 42%,#fcd34d 56%,#86efac 70%,#67e8f9 84%,transparent 100%);background-size:300% 100%;background-position:100% 0;opacity:0;animation:wave 3.2s ease-in-out .3s forwards}
 @keyframes wave{0%{opacity:0;background-position:100% 0}12%{opacity:1}80%{opacity:1}100%{opacity:0;background-position:0% 0}}
 .how div{position:relative;z-index:1;background:transparent;cursor:pointer;transition:background-color .5s ease,color .5s ease;-webkit-tap-highlight-color:transparent;user-select:none}
 .how div.tint{color:#111827}.how div.tint span{color:#374151}.how div.tint i{background:rgba(255,255,255,.7);color:#1e3a8a}
@@ -393,7 +393,7 @@ function renderGrid(){const g=$('#grid');if(!g)return;const list=[...ITEMS].sort
  g.innerHTML=list.map(i=>{const n=q(i.id);return`<article class="it ${i.avail?'':'off'}"><div class="ph">${pic(i)}</div><div><h3>${esc(iname(i))}</h3><div class="u">${esc(i.unit)}</div>
  <div class="row"><span class="pr">${N(i.price)}</span>${!i.avail?`<span class="tagoff">${esc(t('off'))}</span>`:n?`<div class="step"><button data-m="${esc(i.id)}" aria-label="−">−</button><b>${n}</b><button data-p="${esc(i.id)}" aria-label="+">+</button></div>`:`<button class="btn light" data-p="${esc(i.id)}">+ ${esc(t('add'))}</button>`}</div></div></article>`}).join('')}
 function renderBar(){const c=calc();$('#bagCount').textContent=c.n;$('#bagCount').classList.toggle('zero',!c.n);if(!c.n)mbarOff=false;$('#mbar').classList.toggle('hide',!c.n||view!==''||mbarOff);$('#mbarN').textContent=cnt(c.n);$('#mbarT').textContent=N(c.total)}
-const sheet=(ti,b,f)=>{$('#shT').textContent=ti;$('#shB').innerHTML=b;$('#shF').innerHTML=f||'';$('#shF').classList.toggle('hide',!f);$('#sheetWrap').classList.remove('hide');$('#shB').scrollTop=0;renderBar()};
+const sheet=(ti,b,f)=>{const B=$('#shB'),same=!$('#sheetWrap').classList.contains('hide')&&$('#shT').textContent===ti,keep=same?B.scrollTop:0;$('#shT').textContent=ti;B.innerHTML=b;$('#shF').innerHTML=f||'';$('#shF').classList.toggle('hide',!f);$('#sheetWrap').classList.remove('hide');B.scrollTop=keep;renderBar()};
 const closeSheet=()=>{$('#sheetWrap').classList.add('hide');view='';renderBar()};
 const fee=v=>calc().noArea?t('fee_by_area'):calc().far?'—':v?N(v):t('free');
 function summary(c){return`<div class="card sum"><span>${esc(t('laundry'))} (${esc(cnt(c.n))})</span><span>${N(c.sub)}</span>${inMode==='pickup'?`<span>${esc(t('pickup_fee'))}</span><span>${fee(c.pf)}</span>`:''}${c.xf?`<span>${esc(t('xtra_fee'))}</span><span>${N(c.xf)}</span>`:''}${outMode==='delivery'?`<span>${esc(t('delivery_fee'))}</span><span>${fee(c.df)}</span>`:''}<span class="tot">${esc(t('total'))}</span><span class="tot">${N(c.total)}</span></div>`}
@@ -500,7 +500,11 @@ let logoTaps=0,logoT;
 /* steps: tap to change colour */
 const STEP_COLS=['#bfdbfe','#c4b5fd','#f9a8d4','#fde68a','#86efac','#a5f3fc','#fdba74','#fca5a5','#d9f99d','#e9d5ff'];
 let lastTouch=0;
-const tintStep=c=>{const opts=STEP_COLS.concat(['default','default']);let col;do{col=opts[Math.floor(Math.random()*opts.length)]}while(col===(c.dataset.col||'default'));c.dataset.col=col;if(col==='default'){c.style.backgroundColor='';c.classList.remove('tint')}else{c.style.backgroundColor=col;c.classList.add('tint')}};
+const tintStep=c=>{delete c.dataset.intro;const opts=STEP_COLS.concat(['default','default']);let col;do{col=opts[Math.floor(Math.random()*opts.length)]}while(col===(c.dataset.col||'default'));c.dataset.col=col;if(col==='default'){c.style.backgroundColor='';c.classList.remove('tint')}else{c.style.backgroundColor=col;c.classList.add('tint')}};
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const st=[...document.querySelectorAll('.how > div')];if(!st.length)return;
+ const pool=STEP_COLS.slice().sort(()=>Math.random()-.5);
+ st.forEach((c,i)=>setTimeout(()=>{c.dataset.intro='1';c.dataset.col=pool[i%pool.length];c.style.backgroundColor=pool[i%pool.length];c.classList.add('tint')},700+i*280));
+ st.forEach((c,i)=>setTimeout(()=>{if(c.dataset.intro!=='1')return;delete c.dataset.intro;c.dataset.col='default';c.style.backgroundColor='';c.classList.remove('tint')},700+st.length*280+900+i*280))})();
 document.querySelector('.how').addEventListener('touchstart',e=>{const c=e.target.closest('.how > div');if(!c)return;lastTouch=Date.now();tintStep(c)},{passive:true});
 document.querySelector('.how').addEventListener('click',e=>{const c=e.target.closest('.how > div');if(!c||Date.now()-lastTouch<700)return;tintStep(c)});
 
