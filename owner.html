@@ -27,6 +27,13 @@ label.f{display:block;font-weight:600;font-size:14px;margin:14px 0 7px}.req{colo
 .hide{display:none!important}.mute{color:var(--mute)}.nowrap{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="tiltcss">
+.ph,.how,.card.acct,.card.sum,#lbImg{--tk:1;transform:perspective(var(--tp,600px)) rotateX(calc(var(--rx,0) * var(--tk) * 1deg)) rotateY(calc(var(--ry,0) * var(--tk) * 1deg));transform-style:preserve-3d;will-change:transform}
+.ph{--tp:220px;--tk:1.7;position:relative;box-shadow:calc(var(--ry,0) * -.6px) calc(var(--rx,0) * .6px + 4px) 12px rgba(0,0,0,.22)}
+.how{--tk:.5;--tp:1200px}.card.acct,.card.sum{--tk:.45;--tp:1000px;position:relative;overflow:hidden}#lbImg{--tp:900px;--tk:1.1}
+.ph::after,.card.acct::after,.card.sum::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(calc(115deg + var(--ry,0) * 4deg),transparent 30%,rgba(255,255,255,calc(.10 + var(--ga,0) * .25)) 50%,transparent 70%);background-size:240% 100%;background-position:calc(50% - var(--ry,0) * 4%) 0;mix-blend-mode:soft-light}
+@media (prefers-reduced-motion:reduce){.ph,.how,.card.acct,.card.sum,#lbImg{transform:none!important}.ph::after,.card.acct::after,.card.sum::after{display:none}}
+</style>
 </head>
 <body>
 
@@ -640,6 +647,18 @@ applyLang();
   $('#ftWa').innerHTML=wa?`<a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">${esc(t('wa',{n:s.wa}))}</a>`:'';renderGrid();renderBar()});
  route()})();
 }
+</script>
+<script>/* tilt with the phone, like album art */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const R=document.documentElement.style;const M=12;let tx=0,ty=0,cx=0,cy=0,b0=null,g0=null,live=false,run=false;
+ const loop=()=>{cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;R.setProperty('--rx',cx.toFixed(2));R.setProperty('--ry',cy.toFixed(2));R.setProperty('--ga',(Math.min(1,Math.hypot(cx,cy)/M)).toFixed(2));if(Math.abs(tx-cx)+Math.abs(ty-cy)>.02)requestAnimationFrame(loop);else run=false};
+ const go=()=>{if(!run){run=true;requestAnimationFrame(loop)}};
+ const clamp=v=>Math.max(-M,Math.min(M,v));
+ const ori=e=>{if(e.beta==null||e.gamma==null)return;live=true;let b=e.beta,g=e.gamma;const a=(screen.orientation&&screen.orientation.angle)||window.orientation||0;if(a===90){[b,g]=[-g,b]}else if(a===-90||a===270){[b,g]=[g,-b]}
+  if(b0===null){b0=b;g0=g}b0+=(b-b0)*.015;g0+=(g-g0)*.015;tx=clamp(-(b-b0)*.6);ty=clamp((g-g0)*.6);go()};
+ const start=()=>addEventListener('deviceorientation',ori);
+ if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const ask=()=>{removeEventListener('touchend',ask,true);DeviceOrientationEvent.requestPermission().then(r=>{}).catch(()=>{})};addEventListener('touchend',ask,true)}start();
+ addEventListener('pointermove',e=>{if(live||e.pointerType!=='mouse')return;tx=clamp(-(e.clientY/innerHeight-.5)*M*1.4);ty=clamp((e.clientX/innerWidth-.5)*M*1.4);go()},{passive:true});
+ document.addEventListener('mouseleave',()=>{if(!live){tx=ty=0;go()}})})();
 </script>
 </body>
 </html>
