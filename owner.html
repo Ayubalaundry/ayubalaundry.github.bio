@@ -36,7 +36,7 @@ label.f{display:block;font-weight:600;font-size:14px;margin:14px 0 7px}.req{colo
 .ph::after,.card.acct::after,.card.sum::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(calc(115deg + var(--ry,0) * 4deg),transparent 30%,rgba(255,255,255,calc(.15 + var(--ga,0) * .45)) 50%,transparent 70%);background-size:240% 100%;background-position:calc(50% - var(--ry,0) * 4%) 0;mix-blend-mode:soft-light}
 /* hero scene: rounded top, bottom melts into the price list */
 .scene{position:relative;height:calc(var(--sh,62vw) + var(--run,62vw));margin:0 0 calc(var(--run,62vw) * -1)}
-.scene-st{position:sticky;top:64px;padding:0 max(4vw,16px);max-width:1100px;margin:0 auto}
+.scene-st{position:sticky;top:var(--hdr,64px)}.scene-pad{padding:0 max(4vw,16px);max-width:1100px;margin:0 auto}
 .scene-fr{position:relative;aspect-ratio:1671/941;border-radius:24px 24px 0 0;overflow:hidden;perspective:900px;background:var(--bg);touch-action:pan-y}
 .scene-in{position:absolute;inset:-5%;transform:rotateY(calc(var(--hy,0) * 1deg)) rotateX(calc(var(--hx,0) * 1deg)) translate3d(calc(var(--hy,0) * -.4%),calc(var(--hx,0) * .4%),0);will-change:transform}
 .scene-in img,.scene-in canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -126,8 +126,7 @@ footer.ft{background:var(--soft);color:var(--mute);border-top:1px solid var(--li
 <div id="cust">
 <header class="top"><button class="logo" id="logo" aria-label="Ayuba Laundry Services"><i>A</i><span>Ayuba Laundry</span></button><span class="sp"></span><span class="pill" id="openPill">…</span>
 <button class="acc" id="accBtn" aria-label="Account and settings"><span class="av" id="accAv"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></header>
-<section class="intro"><div class="hi hide" id="hello"></div><h1 data-t="hero_t"></h1><p class="sub" data-t="hero_s"></p></section>
-<section class="scene" id="scene" aria-label="Laundry in Kaduna"><div class="scene-st"><div class="scene-fr" id="sceneFr"><div class="scene-in"><img src="img/kaduna-800.webp" srcset="img/kaduna-800.webp 800w, img/kaduna-1400.webp 1400w" sizes="(max-width:900px) 100vw, 1100px" alt="Laundry in Kaduna" fetchpriority="high"><canvas id="sceneCv" width="960" height="540"></canvas></div></div></div></section>
+<section class="scene" id="scene" aria-label="Laundry in Kaduna"><div class="scene-st" id="sceneSt"><section class="intro"><div class="hi hide" id="hello"></div><h1 data-t="hero_t"></h1><p class="sub" data-t="hero_s"></p></section><div class="scene-pad"><div class="scene-fr" id="sceneFr"><div class="scene-in"><img src="img/kaduna-800.webp" srcset="img/kaduna-800.webp 800w, img/kaduna-1400.webp 1400w" sizes="(max-width:900px) 100vw, 1100px" alt="Laundry in Kaduna" fetchpriority="high"><canvas id="sceneCv" width="960" height="540"></canvas></div></div></div></div></section>
 <h2 class="sth hide" data-t="steps_h"></h2>
 <div class="how hide"><div><i>1</i><b data-t="s1t"></b><span data-t="s1d"></span></div><div><i>2</i><b data-t="s2t"></b><span data-t="s2d"></span></div><div><i>3</i><b data-t="s3t"></b><span data-t="s3d"></span></div><div><i>4</i><b data-t="s4t"></b><span data-t="s4d"></span></div></div>
 <main class="list" id="prices"><h2 data-t="prices"></h2><p id="pricesD"></p><div class="grid" id="grid"></div></main>
@@ -683,9 +682,10 @@ applyLang();
  function draw(k){const im=imgs[k];if(!im||!im.complete||!im.naturalWidth||k===last)return;last=k;ctx.drawImage(im,0,0,cv.width,cv.height);cv.classList.add('on')}
  const loadAll=()=>{if(reduce)return;for(let i=0;i<FR;i++){const im=new Image();im.decoding='async';im.onload=()=>{if(i===0)draw(0);upd()};im.src='img/scene/f'+String(i).padStart(3,'0')+'.webp';imgs.push(im)}};
  if(document.readyState==='complete')setTimeout(loadAll,150);else addEventListener('load',()=>setTimeout(loadAll,150));
- function setH(){H=fr.offsetHeight;RU=H+80;sc.style.setProperty('--sh',H+'px');sc.style.setProperty('--run',RU+'px')}
- function upd(){tick=false;if(reduce||!imgs.length)return;const start=sc.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(sc.firstElementChild).top)||64);
-  const p=Math.min(1,Math.max(0,scrollY/Math.max(1,start+RU)));let k=Math.round(p*(FR-1));while(k>0&&!(imgs[k]&&imgs[k].complete))k--;draw(k)}
+ const st=document.getElementById('sceneSt'),hd=document.querySelector('header.top');
+ function setH(){const hh=hd?Math.round(hd.getBoundingClientRect().height):64;sc.style.setProperty('--hdr',hh+'px');H=st.offsetHeight;RU=H+70;sc.style.setProperty('--sh',H+'px');sc.style.setProperty('--run',RU+'px')}
+ function upd(){tick=false;if(reduce||!imgs.length)return;const top=parseFloat(getComputedStyle(st).top)||64,y=Math.max(0,top-sc.getBoundingClientRect().top);
+  const p=Math.min(1,y/Math.max(1,RU));let k=Math.round(p*(FR-1));while(k>0&&!(imgs[k]&&imgs[k].complete))k--;draw(k)}
  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',()=>{setH();upd()});setH();
  if(document.readyState!=='complete')addEventListener('load',setH);
  /* tilt: small. phone motion + finger drag + mouse hover */
