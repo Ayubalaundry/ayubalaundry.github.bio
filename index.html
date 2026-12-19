@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>try{const m=localStorage.getItem('al_mode')||'system';if(m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch{}</script>
+
 <style>
 /* VOICE: calm, mature checkout — like a fintech app: white, black text, dark-blue actions, light-blue highlights
    IDEA: a laundry ticket you fill on your phone; everything from pickup to delivery happens here
@@ -28,25 +29,26 @@ label.f{display:block;font-weight:600;font-size:14px;margin:14px 0 7px}.req{colo
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style id="tiltcss">
-.how,.card.acct,.card.sum,#lbImg{--tk:1;transform:perspective(var(--tp,600px)) rotateX(calc(var(--rx,0) * var(--tk) * 1deg)) rotateY(calc(var(--ry,0) * var(--tk) * 1deg));will-change:transform}
-.card.acct,.card.sum{--tk:.8;--tp:900px;position:relative;overflow:hidden}#lbImg{--tp:900px;--tk:1.1}
-.card.acct::after,.card.sum::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(calc(115deg + var(--ry,0) * 4deg),transparent 30%,rgba(255,255,255,calc(.15 + var(--ga,0) * .45)) 50%,transparent 70%);background-size:240% 100%;background-position:calc(50% - var(--ry,0) * 4%) 0;mix-blend-mode:soft-light}
-/* clothes: only the garment turns, the white box stays still */
-.ph{perspective:260px}
-.ph img{transform:rotateY(calc(var(--ry,0) * 1.6deg)) rotateX(calc(var(--rx,0) * -1.4deg)) scale(.9);filter:drop-shadow(calc(var(--ry,0) * -.25px) calc(var(--rx,0) * .25px + 3px) 3px rgba(0,0,0,.28));will-change:transform}
-/* hero scene */
-.scene{position:relative;height:calc(var(--sh,62vw) + var(--drv,80vw) + var(--run,70vw));margin:0 0 calc((var(--drv,80vw) + var(--run,70vw)) * -1 + 18px)}.list,.ft{will-change:transform}
+.it,.how,.card.acct,.card.sum,#lbImg{--tk:1;transform:perspective(var(--tp,600px)) rotateX(calc(var(--rx,0) * var(--tk) * 1deg)) rotateY(calc(var(--ry,0) * var(--tk) * 1deg));transform-style:flat;will-change:transform;backface-visibility:hidden}.it>*{transform-style:flat}
+.it{--tk:.7;--tp:800px;isolation:isolate}.how{--tk:.75;--tp:1000px}.card.acct,.card.sum{--tk:.8;--tp:900px;position:relative;overflow:hidden}#lbImg{--tp:900px;--tk:1.1}
+.ph{position:relative;transform:translateZ(0);box-shadow:calc(var(--ry,0) * -.6px) calc(var(--rx,0) * .6px + 4px) 12px rgba(0,0,0,.22)}
+.ph img{transform:translate(calc(var(--ry,0) * .22px),calc(var(--rx,0) * -.22px)) scale(1.08);will-change:transform}
+.ph::after,.card.acct::after,.card.sum::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(calc(115deg + var(--ry,0) * 4deg),transparent 30%,rgba(255,255,255,calc(.15 + var(--ga,0) * .45)) 50%,transparent 70%);background-size:240% 100%;background-position:calc(50% - var(--ry,0) * 4%) 0;mix-blend-mode:soft-light}
+/* hero scene: rounded top, bottom melts into the price list */
+.scene{position:relative;height:calc(var(--sh,62vw) + var(--run,62vw));margin:0 0 calc(var(--run,62vw) * -1)}
 .scene-st{position:sticky;top:64px;padding:0 max(4vw,16px);max-width:1100px;margin:0 auto}
-.scene-fr{position:relative;aspect-ratio:1671/941;border-radius:24px;overflow:hidden;perspective:700px;background:#1b2430;box-shadow:0 18px 40px rgba(0,0,0,.25);transform-origin:50% 0;will-change:opacity,transform}
-.scene-in{position:absolute;inset:-14%;transform:rotateY(calc(var(--ry,0) * .8deg)) rotateX(calc(var(--rx,0) * -.7deg)) translate3d(calc(var(--ry,0) * -.35%),calc(var(--rx,0) * .3%),0);will-change:transform}
+.scene-fr{position:relative;aspect-ratio:1671/941;border-radius:24px 24px 0 0;overflow:hidden;perspective:900px;background:var(--bg);touch-action:pan-y}
+.scene-in{position:absolute;inset:-5%;transform:rotateY(calc(var(--hy,0) * 1deg)) rotateX(calc(var(--hx,0) * 1deg)) translate3d(calc(var(--hy,0) * -.4%),calc(var(--hx,0) * .4%),0);will-change:transform}
 .scene-in img,.scene-in canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.scene-in canvas{opacity:0;transition:opacity .3s}.scene-in canvas.on{opacity:1}
-.scene-fr::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.22))}
-.list{position:relative;z-index:2;background:var(--bg);border-radius:28px 28px 0 0;box-shadow:0 -14px 30px rgba(0,0,0,.12)}
+.scene-in canvas{opacity:0}.scene-in canvas.on{opacity:1}
+.scene-fr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;pointer-events:none;background:linear-gradient(180deg,transparent,var(--bg))}
+.list{position:relative;z-index:2;background:var(--bg)}
+.list::before{content:"";position:absolute;left:0;right:0;top:-70px;height:70px;pointer-events:none;background:linear-gradient(180deg,transparent,var(--bg))}
 .intro h1{font-size:clamp(34px,9vw,64px)!important;line-height:1.02;letter-spacing:-.035em;font-weight:900}
 .intro p.sub{font-size:clamp(15px,3.6vw,18px);margin-top:10px}
-@media (prefers-reduced-motion:reduce){.ph img,.how,.card.acct,.card.sum,#lbImg,.scene-in{transform:none!important}.card.acct::after,.card.sum::after{display:none}.scene{height:auto;margin:0}.scene-st{position:relative;top:0}}
+@media (prefers-reduced-motion:reduce){.ph img,.it,.ph,.how,.card.acct,.card.sum,#lbImg,.scene-in{transform:none!important}.ph::after,.card.acct::after,.card.sum::after{display:none}.scene{height:auto;margin:0}.scene-st{position:relative;top:0}}
 </style>
+
 
 </head>
 <body>
@@ -675,20 +677,27 @@ applyLang();
  addEventListener('pointermove',e=>{if(live||e.pointerType!=='mouse')return;tx=clamp(-(e.clientY/innerHeight-.5)*M*1.4);ty=clamp((e.clientX/innerWidth-.5)*M*1.4);go()},{passive:true});
  document.addEventListener('mouseleave',()=>{if(!live){tx=ty=0;go()}})})();
 </script>
-<script>/* hero scene: pinned; first the bus drives as you scroll (price list waits), then the list rolls over and the scene fades */
-(()=>{const sc=document.getElementById('scene'),fr=document.getElementById('sceneFr'),cv=document.getElementById('sceneCv'),li=document.getElementById('prices'),ft=document.getElementById('ft');if(!sc)return;
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const FR=40,imgs=[];let last=-1,tick=false,H=0,D=0,RU=0;const ctx=cv.getContext('2d');
- const sp=document.createElement('div');sp.setAttribute('aria-hidden','true');ft.after(sp);
+<script>/* hero scene: scroll moves the bus while the price list rises and covers it; gentle tilt by phone, finger or mouse */
+(()=>{const sc=document.getElementById('scene'),fr=document.getElementById('sceneFr'),cv=document.getElementById('sceneCv');if(!sc)return;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,R=document.documentElement.style;const FR=40,imgs=[];let last=-1,tick=false,H=0,RU=0;const ctx=cv.getContext('2d');
  function draw(k){const im=imgs[k];if(!im||!im.complete||!im.naturalWidth||k===last)return;last=k;ctx.drawImage(im,0,0,cv.width,cv.height);cv.classList.add('on')}
  const loadAll=()=>{if(reduce)return;for(let i=0;i<FR;i++){const im=new Image();im.decoding='async';im.onload=()=>{if(i===0)draw(0);upd()};im.src='img/scene/f'+String(i).padStart(3,'0')+'.webp';imgs.push(im)}};
- if(document.readyState==='complete')setTimeout(loadAll,200);else addEventListener('load',()=>setTimeout(loadAll,200));
- function setH(){H=fr.offsetHeight;D=reduce?0:Math.round(H*1.5);RU=reduce?0:Math.round(H*1.25);sc.style.setProperty('--sh',H+'px');sc.style.setProperty('--drv',D+'px');sc.style.setProperty('--run',RU+'px');sp.style.height=D+'px'}
- function upd(){tick=false;if(reduce)return;const top=parseFloat(getComputedStyle(sc.firstElementChild).top)||64,y=Math.max(0,top-sc.getBoundingClientRect().top);
-  const p1=Math.min(1,y/D),hold=Math.min(y,D);li.style.transform=ft.style.transform=hold?'translateY('+hold+'px)':'';
-  if(imgs.length){let k=Math.round(p1*(FR-1));while(k>0&&!(imgs[k]&&imgs[k].complete))k--;draw(k)}
-  const p2=Math.min(1,Math.max(0,(y-D)/RU)),f=Math.min(1,Math.max(0,(p2-.15)/.8));fr.style.opacity=(1-f).toFixed(3);fr.style.transform=f?'scale('+(1-f*.08).toFixed(3)+')':''}
- addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',()=>{setH();upd()});setH();upd();
- if(document.readyState!=='complete')addEventListener('load',()=>{setH();upd()})})();
+ if(document.readyState==='complete')setTimeout(loadAll,150);else addEventListener('load',()=>setTimeout(loadAll,150));
+ function setH(){H=fr.offsetHeight;RU=H+80;sc.style.setProperty('--sh',H+'px');sc.style.setProperty('--run',RU+'px')}
+ function upd(){tick=false;if(reduce||!imgs.length)return;const start=sc.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(sc.firstElementChild).top)||64);
+  const p=Math.min(1,Math.max(0,scrollY/Math.max(1,start+RU)));let k=Math.round(p*(FR-1));while(k>0&&!(imgs[k]&&imgs[k].complete))k--;draw(k)}
+ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',()=>{setH();upd()});setH();
+ if(document.readyState!=='complete')addEventListener('load',setH);
+ /* tilt: small. phone motion + finger drag + mouse hover */
+ if(reduce)return;let px=0,py=0,cx=0,cy=0,run=false;const MAX=5;
+ const cs=getComputedStyle(document.documentElement);
+ const loop=()=>{const dx=parseFloat(cs.getPropertyValue('--rx'))||0,dy=parseFloat(cs.getPropertyValue('--ry'))||0;
+  const tx=Math.max(-MAX,Math.min(MAX,dx*.22+px)),ty=Math.max(-MAX,Math.min(MAX,dy*.22+py));cx+=(tx-cx)*.1;cy+=(ty-cy)*.1;
+  fr.style.setProperty('--hx',cx.toFixed(2));fr.style.setProperty('--hy',cy.toFixed(2));requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ const at=(x,y)=>{const r=fr.getBoundingClientRect();py=((x-r.left)/r.width-.5)*2*MAX;px=-((y-r.top)/r.height-.5)*2*MAX};
+ fr.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')at(e.clientX,e.clientY)});fr.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){px=py=0}});
+ fr.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)at(t.clientX,t.clientY)},{passive:true});fr.addEventListener('touchend',()=>{px=py=0},{passive:true});
+})();
 </script>
 
 </body>
